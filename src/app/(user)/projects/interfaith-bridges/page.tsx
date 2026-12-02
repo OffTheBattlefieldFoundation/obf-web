@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import CountUp from '@/components/CountUp'
+import ExpertsPopup from '@/components/ExpertsPopup'
 
 export const metadata = {
   title: 'Off the Battlefield Foundation - Interfaith Bridges Initiative',
@@ -106,6 +107,8 @@ function SectionHeading({
 export default function Page() {
   return (
     <main>
+      <ExpertsPopup />
+
       {/* Hero */}
       <section className="bg-[#009b25]/15">
         <div className="mx-auto max-w-4xl px-4 pb-16 pt-32 text-center md:pb-20 md:pt-36">
@@ -335,13 +338,18 @@ export default function Page() {
       <section className="border-t border-amber-100 bg-gradient-to-br from-amber-50 via-white to-stone-100">
         <div className="mx-auto max-w-5xl px-4 py-16 md:py-24">
           <div className="grid items-center gap-10 md:grid-cols-[2fr_3fr]">
-            <div className="rounded-3xl bg-white p-8 shadow-md ring-1 ring-amber-100">
+            <a
+              href="https://cands.org/71-gen-z-teams-selected-as-2026-carnegie-young-leaders/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block rounded-3xl bg-white p-8 shadow-md ring-1 ring-amber-100 transition hover:-translate-y-0.5 hover:shadow-lg hover:ring-amber-300"
+            >
               <img
                 src="/logos/carnegie-cs-logo.png"
-                alt="C&S logo"
+                alt="C&S logo (opens the 2026 Carnegie Young Leaders announcement in a new tab)"
                 className="w-full"
               />
-            </div>
+            </a>
             <div>
               <p className="text-sm font-semibold uppercase tracking-widest text-[#c8901c]">
                 Special thanks
