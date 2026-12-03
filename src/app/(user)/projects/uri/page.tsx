@@ -22,7 +22,7 @@ const NEWS = [
     url: 'https://www.alligator.org/article/2026/01/ukraine-wastewater-pump',
   },
   {
-    outlet: 'UF Department of Languages, Literatures and Cultures',
+    outlet: 'UF Department of Languages, Literatures, and Cultures',
     date: 'May 2025',
     title:
       'Mikhaylov and Wright create multipronged student-run non-profit to help Ukraine',
@@ -259,7 +259,7 @@ export default function Page() {
           <p className="text-center text-lg text-gray-700">
             The Ukraine Rebuilding Initiative (URI) is the first project of the
             Off the Battlefield Foundation. Started by students at the
-            University of Florida, URI brings students, universities and city
+            University of Florida, URI brings students, universities, and city
             partners together to help rebuild communities in Ukraine affected by
             the war, beginning with Gainesville&apos;s sister city, Nizhyn.
           </p>
@@ -359,9 +359,9 @@ export default function Page() {
                 operated by Nizhynvodokanal, the city&apos;s water utility. The
                 old pumps wore out quickly and used excessive amounts of
                 electricity. The new pump is more energy-efficient, safer to
-                operate and needs less maintenance, helping ensure the city does
-                not face a wastewater crisis in the coming years due to aging
-                infrastructure.
+                operate, and needs less maintenance, helping ensure the city
+                does not face a wastewater crisis in the coming years due to
+                aging infrastructure.
               </p>
 
               <Stat
@@ -500,7 +500,7 @@ export default function Page() {
               <p>
                 A sister city alliance is a long-term partnership between two
                 cities in different countries. The cities connect their
-                residents, schools, businesses and governments to build
+                residents, schools, businesses, and governments to build
                 understanding and work on shared projects together.
               </p>
               <p>
@@ -560,7 +560,7 @@ export default function Page() {
               began.
             </p>
             <p>
-              Through the alliance, Gainesville residents, students and
+              Through the alliance, Gainesville residents, students, and
               organizations can connect directly with Nizhyn and support its
               recovery.
             </p>
@@ -573,7 +573,7 @@ export default function Page() {
             partners to grow this relationship, from simple donations to
             innovative projects that make our cities models for progress.{' '}
             <strong>
-              If you are a business, nonprofit or organization in Gainesville
+              If you are a business, nonprofit, or organization in Gainesville
               interested in partnering with the Gainesville–Nizhyn Sister City
               Alliance, please fill out this form.
             </strong>

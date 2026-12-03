@@ -1,13 +1,18 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Chapters were renamed to projects. Keep the old links working.
+  // Keep old links working after pages were renamed.
   async redirects() {
     return [
       { source: '/chapters', destination: '/projects', permanent: true },
       { source: '/chapters/uf', destination: '/projects/uri', permanent: true },
       {
         source: '/chapters/ucf',
-        destination: '/projects/ccai',
+        destination: '/projects/interfaith-bridges',
+        permanent: true,
+      },
+      {
+        source: '/projects/ccai',
+        destination: '/projects/interfaith-bridges',
         permanent: true,
       },
     ]

@@ -86,7 +86,7 @@ export async function POST(req: Request) {
                 value: 'uriEngineering',
               },
               {
-                label: 'Civically Combatting Antisemitism and Islamophobia',
+                label: 'Interfaith Bridges Initiative',
                 value: 'ccai',
               },
             ],

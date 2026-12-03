@@ -17,10 +17,10 @@ export default function Home() {
       title: 'Ukraine Rebuilding Initiative',
     },
     {
-      href: '/projects/ccai',
+      href: '/projects/interfaith-bridges',
       imgSrc: '/logos/ccai-logo.svg',
-      altText: 'Civically Combatting Antisemitism and Islamophobia Logo',
-      title: 'Civically Combatting Antisemitism and Islamophobia',
+      altText: 'Interfaith Bridges Initiative Logo',
+      title: 'Interfaith Bridges Initiative',
       imgWidth: 270,
     },
     {
