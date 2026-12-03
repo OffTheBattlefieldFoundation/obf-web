@@ -142,12 +142,19 @@ export default function Page() {
         <div className="mx-auto max-w-3xl space-y-4 text-lg text-gray-700">
           <p>
             Antisemitism and Islamophobia in the United States have surged to
-            unprecedented levels, particularly since the escalation of the
-            Israel-Hamas war in October 2023. On college campuses, protests
-            rooted in political expression have at times escalated into harmful
+            unprecedented levels, particularly following Hamas&apos;s terrorist
+            attack on October 7th and Israel&apos;s acts of genocide against the
+            Palestinians in the aftermath. On college campuses, protests rooted
+            in political expression have at times escalated into harmful
             rhetoric, harassment, and even violence targeting Jewish and Muslim
             students, and university responses have often left students feeling
             unsafe and unsupported.
+          </p>
+          <p>
+            We name these acts plainly, and we hold that no Jewish or Muslim
+            person is responsible for the actions of a government or an armed
+            group. Blaming an entire people is exactly the kind of hatred this
+            project works to counter.
           </p>
           <p>
             Campuses are centers of education and key spaces for civic
