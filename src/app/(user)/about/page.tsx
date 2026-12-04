@@ -27,6 +27,21 @@ const TRUSTEES = [
     photo: '/team/mikhail-mikhaylov.jpg',
     bio: "UF alumnus, current Oxford student. He leads OBF, which he founded in 2024, united students to drive URI's work, and works with the Interfaith Bridges Initiative team.",
   },
+  {
+    name: 'Elizabeth Kemp',
+    photo: '/team/elizabeth-kemp.jpg',
+    bio: "Elizabeth studied East European and Eurasian Studies at the University of Florida. She served as URI's President in 2026 and is now the Vice-President of OBF.",
+  },
+  {
+    name: 'Rylee Jarmolych',
+    photo: '/team/rylee-jarmolych.jpg',
+    bio: "Rylee studied Civil Engineering at the University of Florida. She served as URI's Director of Engineering and is now the Treasurer of OBF.",
+  },
+  {
+    name: 'Simona Belilovskiy',
+    photo: '/team/simona-belilovskiy.jpg',
+    bio: 'Simona studies Sustainability Studies at the University of Florida. She serves as the President of URI and the Secretary of OBF.',
+  },
 ]
 
 // Hover areas for each person, as percentages of the photo, from each
@@ -105,9 +120,15 @@ export default function AboutPage() {
             <span className="md:hidden">Tap</span> a photo to learn more.
           </p>
         </div>
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Centered rows, so a shorter last row sits in the middle. */}
+        <div className="flex flex-wrap justify-center gap-8">
           {TRUSTEES.map((trustee) => (
-            <TrusteeCard key={trustee.name} {...trustee} />
+            <div
+              key={trustee.name}
+              className="w-full sm:w-[calc(50%-1rem)] lg:w-[calc(25%-1.5rem)]"
+            >
+              <TrusteeCard {...trustee} />
+            </div>
           ))}
         </div>
       </section>
@@ -126,7 +147,9 @@ export default function AboutPage() {
               <span className="md:hidden">Tap</span> someone to see their name.
             </p>
           </div>
-          <div className="grid gap-x-8 gap-y-16 md:grid-cols-2">
+          {/* Side by side only on wide screens: narrower two-column layouts
+              leave no room for name tags near the right edge. */}
+          <div className="grid gap-x-8 gap-y-16 lg:grid-cols-2">
             <figure>
               <h3 className="mb-4 text-center text-2xl font-bold text-lime-950">
                 Current URI Executive Team
