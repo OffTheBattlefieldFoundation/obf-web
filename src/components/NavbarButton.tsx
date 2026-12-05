@@ -1,8 +1,10 @@
 'use client'
-import './NavbarButton.css'
 import { useState } from 'react'
 import Link from 'next/link'
-import { useWindowScroll } from '@uidotdev/usehooks'
+import { usePathname } from 'next/navigation'
+import { Oswald } from 'next/font/google'
+
+const oswald = Oswald({ weight: ['500'], subsets: ['latin'] })
 
 type NavBarButtonProps = {
   label: string
@@ -11,14 +13,15 @@ type NavBarButtonProps = {
   children?: React.ReactNode | React.ReactNode[]
 }
 
+// A menu tab drawn as its own box. The current page's tab is filled white.
 export default function NavbarButton({
   label,
   href,
   children,
 }: NavBarButtonProps) {
   const [isHovering, setIsHovering] = useState<boolean>(false)
-  const [{ y }] = useWindowScroll()
-  const scrollTrigger = y != null && y > 0
+  const pathname = usePathname()
+  const active = href === '/' ? pathname === '/' : pathname.startsWith(href)
 
   // If there is a single child, use an array of size 1
   const childrenArray: React.ReactNode[] | null =
@@ -30,30 +33,29 @@ export default function NavbarButton({
 
   return (
     <div
+      onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
-      className="flex flex-col justify-center relative"
+      className="relative flex items-center"
     >
-      <Link href={href}>
-        <button
-          className="mybutton bg-gradient-to-r from-lime-600 from-50% to-lime-950 to-50%"
-          onMouseEnter={() => setIsHovering(true)}
-        >
-          {label}
-        </button>
+      <Link
+        href={href}
+        aria-current={active ? 'page' : undefined}
+        className={`${oswald.className} block whitespace-nowrap rounded-md border-2 px-4 py-1.5 text-base uppercase tracking-wider transition-colors duration-200 ${
+          active
+            ? 'border-white bg-white text-[#007a1d]'
+            : 'border-white/40 bg-white/10 text-white hover:border-white hover:bg-white hover:text-[#007a1d]'
+        }`}
+      >
+        {label}
       </Link>
 
       {isHovering && childrenArray != null && (
-        <div
-          className={
-            'fixed min-w-20 p-2 flex flex-col bg-stone-50 rounded-md shadow-xl transition-all'
-          }
-          style={{ top: scrollTrigger ? 60 : 84 }}
-        >
-          {childrenArray.map((child, i) => (
-            <div key={i} className="py-2">
-              {child}
-            </div>
-          ))}
+        <div className="absolute left-0 top-full z-10 pt-2">
+          <div className="flex min-w-max flex-col gap-2 rounded-md bg-[#007a1d] p-2 shadow-xl">
+            {childrenArray.map((child, i) => (
+              <div key={i}>{child}</div>
+            ))}
+          </div>
         </div>
       )}
     </div>

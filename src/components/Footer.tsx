@@ -31,10 +31,10 @@ function Socials() {
 
 export default function Footer() {
   return (
-    <div className="h-48 bg-lime-950 text-lime-100">
+    <div className="h-48 bg-black text-white">
       <div className="container mx-auto py-12 grid grid-cols-2 gap-4">
         <div className="flex justify-center">
-          <LogoTitle variant="light" />
+          <LogoTitle variant="white" className="text-white" />
         </div>
         <div>
           <Socials />
