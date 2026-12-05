@@ -1,5 +1,6 @@
 import VideoPlayer from '@/components/VideoPlayer'
 import Dropdown from '@/components/Dropdown'
+import NewsFolders, { type NewsItem } from '@/components/NewsFolders'
 import PhotoMarquee from '@/components/PhotoMarquee'
 
 export const metadata = {
@@ -12,14 +13,24 @@ const STUDENT_INTEREST_FORM = 'https://forms.gle/BLYtA3yiVw9nvkoR6'
 const PARTNER_FORM =
   'https://docs.google.com/forms/d/e/1FAIpQLScoCK2K-MIGtrE5WIQFmYvbigMwgzp9QXY9jesKmSLGnVB1MQ/viewform'
 
-// News coverage of URI, newest first.
-const NEWS = [
+// News coverage of URI, newest first, grouped into folders.
+const NEWS_FOLDERS = ['Student Press', 'University of Florida', 'TV & Radio']
+
+const NEWS: NewsItem[] = [
+  {
+    outlet: 'UF International Center',
+    date: 'June 2026',
+    title: 'UFIC welcomes delegation from Ukraine',
+    url: 'https://internationalcenter.ufl.edu/news/2026/06/ufic-welcomes-delegation-from-ukraine/',
+    folder: 'University of Florida',
+  },
   {
     outlet: 'The Independent Florida Alligator',
     date: 'January 2026',
     title:
       'UF Ukraine Rebuilding Initiative implements new wastewater pump station in Nizhyn',
     url: 'https://www.alligator.org/article/2026/01/ukraine-wastewater-pump',
+    folder: 'Student Press',
   },
   {
     outlet: 'UF Department of Languages, Literatures, and Cultures',
@@ -27,6 +38,7 @@ const NEWS = [
     title:
       'Mikhaylov and Wright create multipronged student-run non-profit to help Ukraine',
     url: 'https://languages.ufl.edu/mikhaylov-and-wright-create-multipronged-student-run-non-profit-to-help-ukraine/',
+    folder: 'University of Florida',
   },
   {
     outlet: 'The Independent Florida Alligator',
@@ -34,12 +46,22 @@ const NEWS = [
     title:
       'Sister cities and stronger futures: a partnership to help rebuild Ukraine',
     url: 'https://www.alligator.org/article/2025/01/gainesville-ukraine-sister-cities',
+    folder: 'Student Press',
   },
   {
     outlet: 'The Independent Florida Alligator',
     date: 'November 2024',
     title: "Gainesville forges sister-city partnership with Ukraine's Nizhyn",
     url: 'https://www.alligator.org/article/2024/11/gainesville-forges-sister-city-partnership-with-ukraines-nizhyn',
+    folder: 'Student Press',
+  },
+  {
+    outlet: 'WUFT',
+    date: 'May 2024',
+    title: 'Tell Me About It: Off the Battlefield Foundation',
+    url: 'https://www.wuft.org/podcast/tell-me-about-it/2024-05-26/off-the-battlefield-foundation',
+    folder: 'TV & Radio',
+    kind: 'listen',
   },
   {
     outlet: 'CBS4',
@@ -47,11 +69,13 @@ const NEWS = [
     title:
       'UF student with roots from both sides talks the impact of Russia and Ukraine War on family',
     url: 'https://mycbs4.com/news/local/a-uf-student-with-roots-from-both-sides-discusss-the-russia-and-ukraine',
+    folder: 'TV & Radio',
   },
   {
     outlet: 'UF International Center',
     title: 'Ukraine Rebuilding Initiative (URI) virtual exchange',
     url: 'https://internationalcenter.ufl.edu/ogl/virtual-exchangecoil/virtual-exchangecoil-project-catalog/ukraine-rebuilding-initiative-uri/',
+    folder: 'University of Florida',
   },
 ]
 
@@ -632,34 +656,7 @@ export default function Page() {
       <section className="bg-[#009b25]/10">
         <div className="mx-auto max-w-5xl px-4 py-16 md:py-20">
           <SectionHeading eyebrow="Press" title="URI in the news" />
-          <ul className="grid gap-4 md:grid-cols-2">
-            {NEWS.map((item) => (
-              <li key={item.url}>
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex h-full flex-col rounded-2xl border border-lime-200 bg-white p-6 shadow-sm transition-colors hover:border-lime-400"
-                >
-                  <span className="text-sm font-semibold text-green-700">
-                    {item.outlet}
-                    {item.date && (
-                      <span className="font-normal text-gray-500">
-                        {' '}
-                        · {item.date}
-                      </span>
-                    )}
-                  </span>
-                  <span className="mt-2 flex-1 text-lg font-semibold text-lime-950 group-hover:underline">
-                    {item.title}
-                  </span>
-                  <span className="mt-4 text-sm font-semibold text-green-700">
-                    Read the story ↗
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <NewsFolders items={NEWS} folders={NEWS_FOLDERS} />
         </div>
       </section>
     </main>
