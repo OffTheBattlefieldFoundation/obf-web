@@ -16,17 +16,17 @@ export default function MyNavbar({ isAdmin }: NavbarProps) {
     <div
       className={
         'fixed top-0 z-50 w-full transition-all ease-out ' +
-        (scrollTrigger ? 'bg-lime-50' : 'bg-lime-25')
+        // OBF green, a shade darker with a shadow once the page scrolls.
+        (scrollTrigger ? 'bg-[#007a1d] shadow-lg' : 'bg-[#009b25]')
       }
-      style={{ boxShadow: scrollTrigger ? '0px 0px 2px 0px' : 'none' }}
     >
       <div
         className={`${scrollTrigger ? 'py-4' : 'py-10'} px-16 transition-all ease-out`}
       >
         <div className="flex">
-          <LogoTitle className="text-[#009b25]" />
+          <LogoTitle variant="white" className="text-white" />
 
-          <div className="flex space-x-8 ml-12">
+          <div className="ml-12 flex items-center gap-3">
             <NavBarButton label="Home" href="/" />
             <NavBarButton label="About Us" href="/about" />
             <NavBarButton label="Projects" href="/projects" />
