@@ -30,6 +30,7 @@ export default function MyNavbar({ isAdmin }: NavbarProps) {
             <NavBarButton label="Home" href="/" />
             <NavBarButton label="About Us" href="/about" />
             <NavBarButton label="Projects" href="/projects" />
+            <NavBarButton label="Chapters" href="/chapters" />
             {isAdmin ? (
               <NavBarButton label="Research" href="/research">
                 <NavBarButton
