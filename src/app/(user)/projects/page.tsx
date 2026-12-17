@@ -23,18 +23,22 @@ export default function Home() {
       title: 'Interfaith Bridges Initiative',
       imgWidth: 270,
     },
-    {
-      href: 'https://docs.google.com/forms/d/e/1FAIpQLSf-u4SOEj789A7rxFc3W8N53iYcbu6u_IeACqt7-i8waQezGw/viewform',
-      imgSrc: '/add_logo.png',
-      altText: 'Create a New Chapter Logo',
-      title: 'Create a New Chapter',
-    },
+    // "Create a New Chapter" is hidden for now, so the page shows just the
+    // two projects side by side. To bring it back, uncomment this entry.
+    // {
+    //   href: 'https://docs.google.com/forms/d/e/1FAIpQLSf-u4SOEj789A7rxFc3W8N53iYcbu6u_IeACqt7-i8waQezGw/viewform',
+    //   imgSrc: '/add_logo.png',
+    //   altText: 'Create a New Chapter Logo',
+    //   title: 'Create a New Chapter',
+    // },
   ]
 
   const [hoveredCardIndex, setHoveredCardIndex] = useState<number | null>(null)
 
+  // Bottom padding keeps the cards off the footer. From tablet width up, the
+  // page is tall enough to center the cards vertically.
   return (
-    <main className="flex items-center justify-center px-4 pt-24">
+    <main className="flex items-center justify-center px-4 pb-16 pt-24 md:min-h-[75vh]">
       {/* One column on phones, two side by side from tablet width up. */}
       <div className="grid w-full max-w-[1000px] grid-cols-1 gap-8 md:grid-cols-2">
         {chapters.map((chapter, index) => (
