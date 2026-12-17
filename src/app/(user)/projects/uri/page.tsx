@@ -1,4 +1,4 @@
-import VideoPlayer from '@/components/VideoPlayer'
+import VideoCarousel, { type CarouselVideo } from '@/components/VideoCarousel'
 import Dropdown from '@/components/Dropdown'
 import NewsFolders, { type NewsItem } from '@/components/NewsFolders'
 import PhotoMarquee from '@/components/PhotoMarquee'
@@ -79,39 +79,27 @@ const NEWS: NewsItem[] = [
   },
 ]
 
-const video = {
-  src: '/Off the Battlefield Foundation - Ukraine Rebuilding Initiative (URI) Launch Video.mp4?v=1',
-  type: 'video/mp4',
-  autoPlay: true,
-  loop: true,
-  muted: false,
-  width: '100%',
-  height: 'auto',
-  borderRadius: '15px',
-  borderColor: '#f9fcf0',
-  borderWidth: '4px',
-  poster: '/preview_uf_chapter.png',
-}
-
-const overlay = {
-  backgroundColor: '#f9fcf0',
-  borderColor: 'green',
-  borderRadius: '15px',
-  borderWidth: '4px',
-  padding: '10px 20px',
-  boxShadow: '0px 4px 6px rgba(0, 0, 0, 0.1)',
-  text: 'Ukraine Rebuilding Initiative',
-  textColor: '#333',
-  fontSize: '14px',
-  fontWeight: 'bold',
-}
-
-const logo = {
-  src: '/logos/uri-logo.png',
-  alt: 'Ukraine Rebuilding Initiative Logo',
-  height: '40px',
-  marginRight: '10px',
-}
+// The videos in the carousel at the top of the page, in order. Each ID is
+// the part after "watch?v=" in the YouTube link.
+const VIDEOS: CarouselVideo[] = [
+  {
+    youtubeId: 'cfxZ7S5SIng',
+    title:
+      'Off the Battlefield Foundation - Ukraine Rebuilding Initiative (URI) Launch Video',
+    label: 'URI launch video',
+  },
+  {
+    youtubeId: '_fSxZ9A-yGI',
+    title: 'Carol of the Bells, City of Gainesville, Florida',
+    label: 'Carol of the Bells · City of Gainesville',
+  },
+  {
+    youtubeId: '8DS4Z6U1McY',
+    title:
+      "OBF Founder Asks Ukraine's First Lady Olena Zelenska About Russian-Ukrainian Student Unity",
+    label: 'A question for Olena Zelenska',
+  },
+]
 
 function SectionHeading({
   eyebrow,
@@ -265,11 +253,7 @@ export default function Page() {
       {/* Video, on the same light OBF green as the section below it */}
       <section className="bg-[#009b25]/10">
         <div className="mx-auto max-w-6xl px-4 pt-32 md:px-8">
-          <VideoPlayer
-            videoSettings={video}
-            overlaySettings={overlay}
-            logoSettings={logo}
-          />
+          <VideoCarousel videos={VIDEOS} />
         </div>
       </section>
 
@@ -458,6 +442,98 @@ export default function Page() {
                   Nizhyn City Council (translated)
                 </footer>
               </blockquote>
+            </Dropdown>
+
+            <Dropdown
+              title="Agriculture"
+              summary="A sunflower garden exchange between Nizhyn and Gainesville."
+            >
+              <h4 className="text-lg font-semibold text-lime-950">
+                Sunflower garden exchange
+              </h4>
+              <p>
+                URI&apos;s agriculture division organized a sunflower garden
+                exchange between our two sister cities. Students in Nizhyn
+                planted sunflowers at their college, while URI students in
+                Gainesville planted sunflowers in their campus garden.
+              </p>
+
+              <div className="pt-2">
+                <h4 className="mb-2 font-semibold text-lime-950">
+                  A brief history of the sunflower
+                </h4>
+                <p>
+                  The sunflower is native to North America, where Indigenous
+                  peoples domesticated it more than 4,000 years ago. In the
+                  1500s, Spanish explorers carried its seeds to Europe, where it
+                  was first grown as an ornamental garden flower. According to a
+                  popular story, Peter the Great saw sunflowers in the
+                  Netherlands and brought seeds back to Russia at the end of the
+                  1600s. By the mid-1700s, sunflowers were growing in Ukraine,
+                  and in the 1800s farmers began planting them across the
+                  country for their seeds and oil. Today, the sunflower is a
+                  beloved national symbol of Ukraine, and Ukraine is one of the
+                  world&apos;s largest producers of sunflower oil.
+                </p>
+              </div>
+
+              <div className="pt-2">
+                <h4 className="mb-2 font-semibold text-lime-950">In Nizhyn</h4>
+                <div className="grid max-w-xl grid-cols-2 gap-3">
+                  <Photo
+                    src="/uri/sunflower-nizhyn-planting.jpg"
+                    alt="Three students in Nizhyn kneeling beside a freshly dug garden bed, holding sunflower seeds"
+                    caption="Planting sunflower seeds in Nizhyn"
+                    aspectClassName="aspect-[3/4]"
+                  />
+                  <Photo
+                    src="/uri/sunflower-nizhyn-seeds.jpg"
+                    alt="Three students in Nizhyn holding packets of sunflower seeds in front of their college sign"
+                    caption="Students with sunflower seed packets at their college"
+                    aspectClassName="aspect-[3/4]"
+                  />
+                </div>
+              </div>
+
+              <div className="pt-4">
+                <h4 className="mb-2 font-semibold text-lime-950">
+                  In Gainesville
+                </h4>
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  <Photo
+                    src="/uri/sunflower-uf-planting.jpg"
+                    alt="URI students kneeling in a cleared garden bed, planting sunflower seeds"
+                    caption="Planting sunflower seeds in the campus garden"
+                  />
+                  <Photo
+                    src="/uri/sunflower-uf-team.jpg"
+                    alt="URI students with garden tools in the cleared garden bed"
+                    caption="The URI team after preparing the garden bed"
+                  />
+                  <div className="col-span-2 sm:col-span-1">
+                    <Photo
+                      src="/uri/sunflower-uf-seedlings.jpg"
+                      alt="A group of URI students standing behind rows of young sunflower seedlings"
+                      caption="Sunflower seedlings coming up in the garden"
+                    />
+                  </div>
+                </div>
+                {/* The 2fr/1fr columns give the landscape and portrait photos
+                    the same height. */}
+                <div className="mt-3 grid grid-cols-[2fr_1fr] gap-3">
+                  <Photo
+                    src="/uri/sunflower-uf-bloom.jpg"
+                    alt="Tall sunflowers in full bloom in the campus garden"
+                    caption="The sunflowers in full bloom"
+                  />
+                  <Photo
+                    src="/uri/sunflower-uf-garden.jpg"
+                    alt="A URI student posing among sunflowers that tower overhead"
+                    caption="A URI student among the grown sunflowers"
+                    aspectClassName="aspect-[2/3]"
+                  />
+                </div>
+              </div>
             </Dropdown>
           </div>
 
