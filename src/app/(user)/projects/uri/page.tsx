@@ -1,4 +1,4 @@
-import VideoPlayer from '@/components/VideoPlayer'
+import VideoCarousel, { type CarouselVideo } from '@/components/VideoCarousel'
 import Dropdown from '@/components/Dropdown'
 import NewsFolders, { type NewsItem } from '@/components/NewsFolders'
 import PhotoMarquee from '@/components/PhotoMarquee'
@@ -79,39 +79,27 @@ const NEWS: NewsItem[] = [
   },
 ]
 
-const video = {
-  src: '/Off the Battlefield Foundation - Ukraine Rebuilding Initiative (URI) Launch Video.mp4?v=1',
-  type: 'video/mp4',
-  autoPlay: true,
-  loop: true,
-  muted: false,
-  width: '100%',
-  height: 'auto',
-  borderRadius: '15px',
-  borderColor: '#f9fcf0',
-  borderWidth: '4px',
-  poster: '/preview_uf_chapter.png',
-}
-
-const overlay = {
-  backgroundColor: '#f9fcf0',
-  borderColor: 'green',
-  borderRadius: '15px',
-  borderWidth: '4px',
-  padding: '10px 20px',
-  boxShadow: '0px 4px 6px rgba(0, 0, 0, 0.1)',
-  text: 'Ukraine Rebuilding Initiative',
-  textColor: '#333',
-  fontSize: '14px',
-  fontWeight: 'bold',
-}
-
-const logo = {
-  src: '/logos/uri-logo.png',
-  alt: 'Ukraine Rebuilding Initiative Logo',
-  height: '40px',
-  marginRight: '10px',
-}
+// The videos in the carousel at the top of the page, in order. Each ID is
+// the part after "watch?v=" in the YouTube link.
+const VIDEOS: CarouselVideo[] = [
+  {
+    youtubeId: 'cfxZ7S5SIng',
+    title:
+      'Off the Battlefield Foundation - Ukraine Rebuilding Initiative (URI) Launch Video',
+    label: 'URI launch video',
+  },
+  {
+    youtubeId: '_fSxZ9A-yGI',
+    title: 'Carol of the Bells, City of Gainesville, Florida',
+    label: 'Carol of the Bells · City of Gainesville',
+  },
+  {
+    youtubeId: '8DS4Z6U1McY',
+    title:
+      "OBF Founder Asks Ukraine's First Lady Olena Zelenska About Russian-Ukrainian Student Unity",
+    label: 'A question for Olena Zelenska',
+  },
+]
 
 function SectionHeading({
   eyebrow,
@@ -265,11 +253,7 @@ export default function Page() {
       {/* Video, on the same light OBF green as the section below it */}
       <section className="bg-[#009b25]/10">
         <div className="mx-auto max-w-6xl px-4 pt-32 md:px-8">
-          <VideoPlayer
-            videoSettings={video}
-            overlaySettings={overlay}
-            logoSettings={logo}
-          />
+          <VideoCarousel videos={VIDEOS} />
         </div>
       </section>
 
