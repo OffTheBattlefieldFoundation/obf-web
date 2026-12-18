@@ -100,7 +100,7 @@ export default function AboutPage() {
   return (
     <main>
       <section className="bg-[#009b25]/15">
-        <div className="mx-auto max-w-3xl px-4 pb-14 pt-32 text-center md:pb-16 md:pt-36">
+        <div className="mx-auto max-w-3xl px-4 pb-14 pt-16 text-center md:pb-16 xl:pt-36">
           <p className="text-sm font-semibold uppercase tracking-widest text-green-700">
             About Us
           </p>

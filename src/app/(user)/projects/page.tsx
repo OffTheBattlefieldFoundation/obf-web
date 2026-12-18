@@ -38,7 +38,7 @@ export default function Home() {
   // Bottom padding keeps the cards off the footer. From tablet width up, the
   // page is tall enough to center the cards vertically.
   return (
-    <main className="flex items-center justify-center px-4 pb-16 pt-24 md:min-h-[75vh]">
+    <main className="flex items-center justify-center px-4 pb-16 pt-10 md:min-h-[75vh] xl:pt-24">
       {/* One column on phones, two side by side from tablet width up. */}
       <div className="grid w-full max-w-[1000px] grid-cols-1 gap-8 md:grid-cols-2">
         {chapters.map((chapter, index) => (
