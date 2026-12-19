@@ -111,7 +111,7 @@ export default function Page() {
 
       {/* Hero */}
       <section className="bg-[#009b25]/15">
-        <div className="mx-auto max-w-4xl px-4 pb-16 pt-32 text-center md:pb-20 md:pt-36">
+        <div className="mx-auto max-w-4xl px-4 pb-16 pt-16 text-center md:pb-20 xl:pt-36">
           <img
             src="/logos/ccai-logo.svg"
             alt="Interfaith Bridges Initiative logo"

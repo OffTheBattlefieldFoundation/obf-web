@@ -11,7 +11,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={inter.className + ' bg-lime-25 mt-24'}>
+      <body className={inter.className + ' bg-lime-25 mt-[68px] xl:mt-24'}>
         {children}
         <Toaster position="top-right" richColors />
       </body>

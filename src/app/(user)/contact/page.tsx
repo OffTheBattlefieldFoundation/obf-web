@@ -8,7 +8,7 @@ export const metadata = {
 export default function ContactPage() {
   return (
     <main className="bg-[#009b25]/10">
-      <div className="mx-auto max-w-2xl px-4 pb-20 pt-32 md:pt-36">
+      <div className="mx-auto max-w-2xl px-4 pb-20 pt-16 xl:pt-36">
         <div className="mb-8 text-center">
           <p className="text-sm font-semibold uppercase tracking-widest text-green-700">
             Get in touch

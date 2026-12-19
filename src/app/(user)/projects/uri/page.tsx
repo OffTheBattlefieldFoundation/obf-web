@@ -252,7 +252,7 @@ export default function Page() {
     <main>
       {/* Video, on the same light OBF green as the section below it */}
       <section className="bg-[#009b25]/10">
-        <div className="mx-auto max-w-6xl px-4 pt-32 md:px-8">
+        <div className="mx-auto max-w-6xl px-4 pt-10 md:px-8 xl:pt-32">
           <VideoCarousel videos={VIDEOS} />
         </div>
       </section>
