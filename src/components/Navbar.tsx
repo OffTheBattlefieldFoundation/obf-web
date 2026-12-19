@@ -40,6 +40,7 @@ export default function MyNavbar({ isAdmin }: NavbarProps) {
             ) : null}
             <NavBarButton label="Contact Us" href="/contact" />
             <NavBarButton label="Donate" href="/donate" />
+            <NavBarButton label="Contact Us" href="contactus" />
           </div>
         </div>
       </div>
